@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  开屏广告拦截服务的无障碍配置（优化版）。
+  覆盖到工程 res/xml/accessibility_service_config.xml（AndroidManifest 中已通过
+  android:resource="@xml/accessibility_service_config" 引用，无需改 Manifest）。
+
+  关键项：
+  - canRetrieveWindowContent=true：读取节点树 / getBoundsInScreen（角落图标启发式必需）
+  - flagRetrieveInteractiveWindows：获取交互窗口，提高 rootInActiveWindow 命中率
+  - 不指定 packageNames：监听所有包（按需可在应用内做成可配白名单）
+
+  本轮优化：
+  - accessibilityEventTypes 仅保留 typeWindowStateChanged。
+    原配置同时监听 typeWindowContentChanged，该事件在窗口内容每次变化时都会高频触发，
+    是耗电 / 遍历开销的主要来源；而开屏广告的出现必然伴随「窗口状态切换」，
+    仅靠 typeWindowStateChanged 已足以捕获开屏场景，因此去掉 contentChanged 以降低噪音。
+  - notificationTimeout 调为 100，进一步降低回调频率。
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:canPerformGestures="false"
+    android:description="@string/accessibility_service_desc"
+    android:notificationTimeout="100" />

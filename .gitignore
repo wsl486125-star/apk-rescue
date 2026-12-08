@@ -1,0 +1,38 @@
+# ===== Gradle / Android 构建产物与缓存 =====
+android-app/.gradle/
+android-app/.gradle-home/
+android-app/.gradle-tmp/
+android-app/.android-home/
+android-app/.kotlin/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/captures/
+android-app/.externalNativeBuild/
+android-app/.cxx/
+
+# 误放进项目里的 Android SDK 副本（本机已有 D:\Android\Sdk）
+android-app/sdk/
+
+# ===== IDE =====
+.idea/
+*.iml
+android-app/.idea/
+
+# ===== 二进制 / 密钥（不进 git，APK 用 Releases 发布）=====
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# ===== 日志与系统文件 =====
+*.log
+.DS_Store
+Thumbs.db
+
+# ===== 反编译产物：只保留 com/privacyguard 自有代码，排除第三方库源码与依赖元数据 =====
+source/resources/
+source/sources/*
+!source/sources/com/
+source/sources/com/*
+!source/sources/com/privacyguard/

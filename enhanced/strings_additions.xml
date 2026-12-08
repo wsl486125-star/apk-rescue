@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  把这些 <string> 合并进工程 res/values/strings.xml。
+  仅 accessibility_service_desc 是必需的（accessibility_service_config.xml 引用了它）；
+  其余文案在 AdSkipSettingsCard / 服务里是中文硬编码（与现有工程文案风格一致），这里留作可选。
+-->
+<resources>
+    <string name="accessibility_service_desc">自动识别并跳过应用开屏广告：支持文字、倒计时与图标式跳过按钮，必要时执行返回手势兜底。</string>
+</resources>
