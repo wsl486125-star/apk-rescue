@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.privacyguard.data.model.AppInfo
+import com.privacyguard.ui.screen.AboutScreen
 import com.privacyguard.ui.screen.AiAssistantScreen
 import com.privacyguard.ui.screen.AppDetailScreen
 import com.privacyguard.ui.screen.HomeScreen
@@ -79,7 +80,7 @@ private enum class MainTab(val label: String, val icon: ImageVector) {
     AI("AI助手", Icons.Rounded.SmartToy),
 }
 
-private enum class Overlay { REPORT, USAGE }
+private enum class Overlay { REPORT, USAGE, ABOUT }
 
 @Composable
 private fun AppRoot() {
@@ -108,6 +109,7 @@ private fun AppRoot() {
         when (o) {
             Overlay.REPORT -> ReportScreen(apps = apps, onBack = { overlay = null })
             Overlay.USAGE -> UsageScreen(onBack = { overlay = null })
+            Overlay.ABOUT -> AboutScreen(onBack = { overlay = null })
         }
         return
     }
@@ -160,6 +162,7 @@ private fun AppRoot() {
                             onOpenAccessibility = ::openAccessibilitySettings,
                             onOpenReport = { overlay = Overlay.REPORT },
                             onOpenUsage = { overlay = Overlay.USAGE },
+                            onOpenAbout = { overlay = Overlay.ABOUT },
                         )
                         MainTab.RISK -> RiskScreen(apps = apps, onAppClick = { selectedApp = it })
                         MainTab.MONITOR -> MonitorScreen(apps = apps, onAppClick = { selectedApp = it })

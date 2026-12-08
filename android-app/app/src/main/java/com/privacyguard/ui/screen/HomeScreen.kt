@@ -19,6 +19,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -44,6 +45,7 @@ import com.privacyguard.ui.component.MiniStatCard
 import com.privacyguard.ui.component.SectionTitle
 import com.privacyguard.ui.component.gradientCard
 import com.privacyguard.ui.component.scoreColor
+import com.privacyguard.ui.theme.AccentCyan
 import com.privacyguard.ui.theme.CardBottom
 import com.privacyguard.ui.theme.DangerRed
 import com.privacyguard.ui.theme.MonitorPurple
@@ -60,6 +62,7 @@ fun HomeScreen(
     onOpenAccessibility: (Context) -> Unit,
     onOpenReport: () -> Unit,
     onOpenUsage: () -> Unit,
+    onOpenAbout: () -> Unit,
 ) {
     val healthScore = remember(apps) { RiskCalculator.calculateHealthScore(apps) }
     val highRisk = remember(apps) { apps.filter { it.riskLevel == RiskLevel.HIGH } }
@@ -78,7 +81,7 @@ fun HomeScreen(
                 MiniStatCard(grantedCount.toString(), "敏感权限", MonitorPurple, Modifier.weight(1f))
             }
         }
-        item { QuickActionsCard(onOpenReport, onOpenUsage) }
+        item { QuickActionsCard(onOpenReport, onOpenUsage, onOpenAbout) }
         item { PermissionHotCard(hotList) }
         item { OpenAccessibilityButton(onOpenAccessibility) }
         item { SectionTitle("高危应用（${highRisk.size}）") }
@@ -201,10 +204,11 @@ private fun EmptyHighRisk() {
 }
 
 @Composable
-private fun QuickActionsCard(onOpenReport: () -> Unit, onOpenUsage: () -> Unit) {
+private fun QuickActionsCard(onOpenReport: () -> Unit, onOpenUsage: () -> Unit, onOpenAbout: () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         QuickAction("隐私报告", Icons.Rounded.Description, MonitorPurple, Modifier.weight(1f), onOpenReport)
         QuickAction("使用时长", Icons.Rounded.Timer, SafeGreen, Modifier.weight(1f), onOpenUsage)
+        QuickAction("关于", Icons.Rounded.Info, AccentCyan, Modifier.weight(1f), onOpenAbout)
     }
 }
 
@@ -220,12 +224,12 @@ private fun QuickAction(
         modifier = modifier
             .gradientCard(RoundedCornerShape(14.dp))
             .clickable { onClick() }
-            .padding(14.dp),
+            .padding(horizontal = 8.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(24.dp))
-        Spacer(Modifier.height(6.dp))
-        Text(label, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.height(5.dp))
+        Text(label, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
     }
 }
 
